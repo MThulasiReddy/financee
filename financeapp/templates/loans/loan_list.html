@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Loans
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Loans</h2>
+
+    <a href="{% url 'loan_create' %}" class="btn btn-primary">
+        Add Loan
+    </a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Principal</th>
+            <th>Interest %</th>
+            <th>Start Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for loan in loans %}
+
+        <tr>
+
+            <td>{{ loan.id }}</td>
+            <td>{{ loan.customer.name }}</td>
+            <td>₹{{ loan.principal_amount }}</td>
+            <td>{{ loan.interest_rate }}%</td>
+            <td>{{ loan.start_date }}</td>
+            <td>{{ loan.due_date }}</td>
+            <td>{{ loan.status }}</td>
+
+            <td>
+
+                <a href="{% url 'loan_detail' loan.id %}" class="btn btn-info btn-sm">
+                    View
+                </a>
+
+                <a href="{% url 'loan_update' loan.id %}" class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a href="{% url 'loan_delete' loan.id %}" class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="8" class="text-center">
+                No Loans Found
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

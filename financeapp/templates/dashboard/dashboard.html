@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Total Customers</h5>
+                <h2>{{ total_customers }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Total Loans</h5>
+                <h2>{{ total_loans }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Total Amount Given</h5>
+                <h2>₹{{ total_amount }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h5>Outstanding</h5>
+                <h2>₹{{ outstanding_amount }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+        <div class="chart-container">
+            <h5>Loan Status</h5>
+            <canvas id="loanStatusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="chart-container">
+            <h5>Monthly Collections</h5>
+            <canvas id="monthlyCollectionChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

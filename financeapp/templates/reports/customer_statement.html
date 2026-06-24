@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Customer Statement
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    {{ customer.name }} Statement
+</h2>
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h5>Customer Information</h5>
+
+        <p><strong>Phone:</strong> {{ customer.phone }}</p>
+
+        <p><strong>Aadhar:</strong> {{ customer.aadhar }}</p>
+
+        <p><strong>Address:</strong> {{ customer.address }}</p>
+
+    </div>
+
+</div>
+
+<h4>Loans</h4>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>Loan ID</th>
+            <th>Principal</th>
+            <th>Interest</th>
+            <th>Status</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for loan in customer.loans.all %}
+
+        <tr>
+
+            <td>{{ loan.id }}</td>
+
+            <td>₹{{ loan.principal_amount }}</td>
+
+            <td>{{ loan.interest_rate }}%</td>
+
+            <td>{{ loan.status }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

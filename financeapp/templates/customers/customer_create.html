@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Customer
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Add Customer</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Name</label>
+        {{ form.name }}
+    </div>
+
+    <div class="mb-3">
+        <label>Phone</label>
+        {{ form.phone }}
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        {{ form.address }}
+    </div>
+
+    <div class="mb-3">
+        <label>Aadhar</label>
+        {{ form.aadhar }}
+    </div>
+
+    <button class="btn btn-success">
+        Save Customer
+    </button>
+
+</form>
+
+{% endblock %}

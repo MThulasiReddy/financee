@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Update Loan
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Update Loan</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary">
+        Update Loan
+    </button>
+
+</form>
+
+{% endblock %}

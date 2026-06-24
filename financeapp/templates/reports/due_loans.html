@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Due Loans
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Due Loans</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Loan Amount</th>
+            <th>Due Date</th>
+            <th>Days Remaining</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for loan in loans %}
+
+        <tr>
+
+            <td>{{ loan.customer.name }}</td>
+            <td>₹{{ loan.principal_amount }}</td>
+            <td>{{ loan.due_date }}</td>
+            <td>{{ loan.days_remaining }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
